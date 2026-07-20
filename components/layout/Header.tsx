@@ -1,34 +1,39 @@
-import type { ComponentProps, ReactNode } from "react";
+import Link from "next/link";
+import { menu } from "@/data/menu";
 
-import { Container } from "@/components/ui";
-import { cn } from "@/lib/utils";
-import type { NavItem } from "@/types";
-
-import { Navigation } from "./Navigation";
-
-export interface HeaderProps extends ComponentProps<"header"> {
-  logo?: ReactNode;
-  navItems?: NavItem[];
-  actions?: ReactNode;
-}
-
-export function Header({
-  logo,
-  navItems,
-  actions,
-  className,
-  children,
-  ...props
-}: HeaderProps) {
+export default function Header() {
   return (
-    <header className={cn("w-full", className)} {...props}>
-      {children ?? (
-        <Container className="flex items-center justify-between gap-4 py-4">
-          <div>{logo}</div>
-          <Navigation items={navItems} />
-          {actions ? <div>{actions}</div> : null}
-        </Container>
-      )}
+    <header className="sticky top-0 z-50 border-b bg-white">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+
+        <Link
+          href="/"
+          className="text-2xl font-bold text-blue-600"
+        >
+          WriteSave
+        </Link>
+
+        <nav className="hidden gap-8 md:flex">
+          {menu.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-slate-700 hover:text-blue-600"
+            >
+              {item.title}
+            </Link>
+          ))}
+        </nav>
+
+        <Link
+          href="/search"
+          aria-label="검색"
+          className="text-2xl transition hover:scale-110"
+        >
+          🔍
+        </Link>
+
+      </div>
     </header>
   );
 }

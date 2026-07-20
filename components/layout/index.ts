@@ -1,3 +1,2 @@
-export { Footer, type FooterProps } from "./Footer";
-export { Header, type HeaderProps } from "./Header";
-export { Navigation, type NavigationProps } from "./Navigation";
+export { default as Header } from "./Header";
+export { default as Footer } from "./Footer";

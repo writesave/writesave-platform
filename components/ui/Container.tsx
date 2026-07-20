@@ -1,20 +1,19 @@
-import type { ComponentProps, ElementType } from "react";
+import { ReactNode } from "react";
 
-import { cn } from "@/lib/utils";
-
-export interface ContainerProps extends ComponentProps<"div"> {
-  as?: ElementType;
+interface ContainerProps {
+  children: ReactNode;
+  className?: string;
 }
 
-export function Container({
-  as: Component = "div",
-  className,
+export default function Container({
   children,
-  ...props
+  className = "",
 }: ContainerProps) {
   return (
-    <Component className={cn("mx-auto w-full max-w-7xl px-4", className)} {...props}>
+    <div
+      className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`}
+    >
       {children}
-    </Component>
+    </div>
   );
 }
